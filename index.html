@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Bubu ❤️</title>
+    <style>
+        body {
+            background-color: #fff0f3;
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Verdana', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        /* Slow Motion Falling Hearts & Petals */
+        .heart-fall {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            animation: fall linear forwards; 
+            z-index: -1;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        /* Envelope & Card Styling */
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            z-index: 10;
+        }
+
+        .envelope {
+            width: 320px;
+            height: 220px;
+            background: #ff4d6d;
+            position: relative;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+        }
+
+        .envelope::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            z-index: 2;
+            border-left: 160px solid transparent;
+            border-right: 160px solid transparent;
+            border-top: 110px solid #ff758f;
+            transform-origin: top;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .card {
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            width: 300px;
+            height: 200px;
+            background: white;
+            z-index: 1;
+            transition: 0.8s ease-in-out;
+            text-align: center;
+            padding: 20px;
+            box-sizing: border-box;
+            border-radius: 5px;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+        }
+
+        /* Opening Animation */
+        .envelope-wrapper.open .envelope::before {
+            transform: rotateX(180deg);
+            z-index: 0;
+        }
+
+        .envelope-wrapper.open .card {
+            transform: translateY(-160px);
+            z-index: 3;
+            height: 300px;
+        }
+
+        .rose {
+            font-size: 60px;
+            margin: 10px 0;
+            display: none;
+            animation: bloom 1.5s ease-out;
+        }
+
+        @keyframes bloom {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .greeting {
+            color: #d32f2f;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .message {
+            font-size: 15px;
+            color: #444;
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        #hint {
+            margin-top: 15px;
+            font-weight: bold;
+            color: #ff4d6d;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" onclick="openCard()">
+        <div class="envelope"></div>
+        <div class="card">
+            <div class="greeting">Hey Bubu! ❤️</div>
+            <div class="message">
+                "February ka mahina hai,<br>
+                par mere liye har din tumhara hai.<br>
+                You are my world, Bubu!"
+            </div>
+            <div class="rose" id="rose">🌹</div>
+            <div id="hint">Bubu, tap to open! ✨</div>
+        </div>
+    </div>
+
+    <script>
+        function openCard() {
+            const wrapper = document.querySelector('.envelope-wrapper');
+            wrapper.classList.toggle('open');
+            const rose = document.getElementById('rose');
+            const hint = document.getElementById('hint');
+            
+            if (wrapper.classList.contains('open')) {
+                setTimeout(() => {
+                    rose.style.display = "block";
+                    hint.innerHTML = "I Love You So Much, Bubu! 💖";
+                }, 400);
+            } else {
+                rose.style.display = "none";
+                hint.innerText = "Bubu, tap to open! ✨";
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-fall');
+            const heartTypes = ['❤️', '💖', '💕', '🌷'];
+            heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            const duration = Math.random() * 5 + 7; // Super slow motion
+            heart.style.animationDuration = duration + 's';
+            heart.style.opacity = Math.random() * 0.6 + 0.4;
+            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+
+        setInterval(createHeart, 600);
+    </script>
+</body>
+</html>
